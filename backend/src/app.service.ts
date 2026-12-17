@@ -13,4 +13,12 @@ export class AppService {
       version: '1.0.0',
     }
   }
+
+  getAbout() {
+    return {
+        "name": "NovaChat",
+        "description": "Real-time messaging application",
+        "developer": "Bun Vathana"
+    }
+  }
 }
