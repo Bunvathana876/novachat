@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build files
+.next/
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+
+# macOS files
+.DS_Store
+__MACOSX/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Deployment
+.vercel/
