@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import type { User } from './user.interface.js';
 
 @Injectable()
@@ -27,7 +27,23 @@ export class UsersService {
   findAll(): User[] {
     return this.users;
   }
+  // Find Online User
   findOnline(): User[]{
     return this.users.filter((users) => users.isOnline);
+  }
+  // Find Offline User
+  findOffline(): User[]{
+    return this.users.filter((users) => !users.isOnline);
+  }
+  // Find User by ID
+  findOne(id: number): User{
+    const users = this.users.find(
+      user => user.id === id
+    );
+
+    if (!users) {
+      throw new NotFoundException('User not found')
+    }
+    return users;
   }
 }
