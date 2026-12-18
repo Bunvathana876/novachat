@@ -1,8 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import type { User } from './user.interface.js';
+import type { CreateUserDto } from './dto/create-user.dto.js';
 
 @Injectable()
 export class UsersService {
+  private nextId = 4;
   private readonly users: User[] = [
     {
           id: 1,
@@ -24,6 +26,37 @@ export class UsersService {
         },
   ];
 
+  // Create New User
+  create(CreateUserDto: CreateUserDto): User {
+    const exists = this.users.some(
+      user => user.username === CreateUserDto.username
+    );
+
+    if (exists) {
+      throw new ConflictException(
+        'Username already exists'
+      );
+    }
+    const newUser: User = {
+      id: this.nextId++,
+      username: CreateUserDto.displayName,
+      displayName: CreateUserDto.displayName,
+      isOnline: false,
+    };
+
+    this.users.push(newUser);
+
+    return newUser;
+  }
+
+  // Count All User
+  countAll(): {total: number}{
+    return {
+      total: this.users.length,
+    }
+  }
+
+  // Find All User
   findAll(): User[] {
     return this.users;
   }

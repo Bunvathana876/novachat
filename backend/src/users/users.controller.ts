@@ -1,6 +1,7 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import { Controller, Body, Get, Param, ParseIntPipe, Post} from '@nestjs/common';
 import { UsersService } from './users.service.js';
 import type { User } from './user.interface.js'
+import { CreateUserDto } from './dto/create-user.dto.js';
 
 @Controller('users')
 export class UsersController {
@@ -22,6 +23,18 @@ export class UsersController {
   findOffline(): User[]{
     return this.userService.findOffline();
   }
+
+  @Get('count')
+  countAll(): {total: number}{
+    return this.userService.countAll();
+  }
+
+  @Post()
+  create(
+      @Body() createUserDto: CreateUserDto
+  ): User {
+    return this.userService.create(createUserDto);
+    }
 
   @Get(':id')
   findOne(
