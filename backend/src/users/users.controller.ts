@@ -41,6 +41,12 @@ export class UsersController {
     return this.userService.countAll();
   }
 
+  // user statistics
+  @Get('stats')
+  getStats() {
+    return this.userService.getStats();
+  }
+
   // Controller Update User
   @Patch(':id')
   update(
@@ -73,4 +79,6 @@ export class UsersController {
   remove(@Param('id', ParseIntPipe) id: number): User {
     return this.userService.remove(id);
   }
+
+
 }

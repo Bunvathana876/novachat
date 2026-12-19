@@ -132,4 +132,17 @@ export class UsersService {
 
     return user;
   }
+
+  // User statistics
+  getStats(){
+    const totalUser = this.users.length;
+    const onlineUser = this.users.filter((u) => u.isOnline).length;
+    const offlineUsers = totalUser - onlineUser;
+
+    return {
+      totalUser,
+      onlineUser,
+      offlineUsers
+    }
+  }
 }
