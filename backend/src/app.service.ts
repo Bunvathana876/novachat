@@ -6,19 +6,19 @@ export class AppService {
     return 'Hello World!';
   }
 
-  getHealth(){
+  getHealth() {
     return {
       application: 'NovaChat',
       status: 'online',
       version: '1.0.0',
-    }
+    };
   }
 
   getAbout() {
     return {
-        "name": "NovaChat",
-        "description": "Real-time messaging application",
-        "developer": "Bun Vathana"
-    }
+      name: 'NovaChat',
+      description: 'Real-time messaging application',
+      developer: 'Bun Vathana',
+    };
   }
 }

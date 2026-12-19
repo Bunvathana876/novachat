@@ -1,5 +1,5 @@
-import { from } from "rxjs";
-import { IsString, Length, Matches, } from 'class-validator';
+import { from } from 'rxjs';
+import { IsString, Length, Matches } from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
