@@ -121,4 +121,15 @@ export class UsersService {
     }
     return matchedUsers;
   }
+
+  // Remove User
+  remove(id: number): User {
+    const user = this.findOne(id);
+
+    const index = this.users.findIndex((user) => user.id === id);
+
+    this.users.splice(index, 1);
+
+    return user;
+  }
 }

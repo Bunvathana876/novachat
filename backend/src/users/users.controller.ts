@@ -6,6 +6,7 @@ import {
   ParseIntPipe,
   Post,
   Patch,
+  Delete,
 } from '@nestjs/common';
 import { UsersService } from './users.service.js';
 import type { User } from './user.interface.js';
@@ -65,5 +66,11 @@ export class UsersController {
   @Get('username/:username')
   searchUsername(@Param('username') username: string) {
     return this.userService.searchUsername(username);
+  }
+
+  // Delete User
+  @Delete(':id')
+  remove(@Param('id', ParseIntPipe) id: number): User {
+    return this.userService.remove(id);
   }
 }
