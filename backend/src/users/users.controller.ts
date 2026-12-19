@@ -79,6 +79,4 @@ export class UsersController {
   remove(@Param('id', ParseIntPipe) id: number): User {
     return this.userService.remove(id);
   }
-
-
 }
