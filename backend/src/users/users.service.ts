@@ -43,7 +43,7 @@ export class UsersService {
     }
     const newUser: User = {
       id: this.nextId++,
-      username: CreateUserDto.displayName,
+      username: CreateUserDto.username,
       displayName: CreateUserDto.displayName,
       isOnline: false,
     };
