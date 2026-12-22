@@ -75,4 +75,44 @@ describe('UsersService', () => {
   it('should return offline users', () => {
     expect(service.findOffline()).toHaveLength(1);
   });
+
+  it('should return user stats', () => {
+    const stats = service.getStats();
+
+    expect(stats).toMatchObject({
+      totalUser: 3,
+      onlineUser: 2,
+      offlineUsers: 1,
+    });
+  });
+
+  it('should find a user by username', () => {
+    const users = service.searchUsername('alex');
+
+    expect(users).toHaveLength(1);
+    expect(users[0].id).toBe(1);
+    expect(users[0].username).toBe('alex');
+  });
+
+  it('should reject updating a nonexistent user', () => {
+    expect(() =>
+      service.update(999, {
+        displayName: 'Ghost User',
+      }),
+    ).toThrow(NotFoundException);
+  });
+
+  it('should reject updating to a duplicate username', () => {
+    expect(() =>
+      service.update(2, {
+        username: 'alex',
+      }),
+    ).toThrow(ConflictException);
+  });
+
+  it('should reject deleting a user twice', () => {
+    service.remove(2);
+
+    expect(() => service.remove(2)).toThrow(NotFoundException);
+  });
 });
